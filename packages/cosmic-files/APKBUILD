@@ -1,0 +1,59 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-files
+pkgver=1.12.0_git20261222
+pkgrel=0
+_repo=pop-os/cosmic-files
+_branch=master
+_commit=667f8594689b98a51a05e02a57d624f8ad4c6380
+pkgdesc="File browser for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-files"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# s390x: DO NOT RE-ENABLE! Arch is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+	xdg-utils
+"
+makedepends="
+	cargo-auditable
+	clang-libclang
+	glib-dev
+	just
+	libxkbcommon-dev
+	wayland-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	export VERGEN_GIT_COMMIT_DATE="$(date -d @"$SOURCE_DATE_EPOCH" '+%Y-%m-%d')"
+	export VERGEN_GIT_SHA="$_commit"
+
+	cargo auditable build --release --frozen
+	cargo auditable build --release --frozen --package cosmic-files-applet
+	cargo auditable build --release --frozen --package cosmic-files-thumbnailer
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+b5a911c3ae4f1c9e288892cf9b5bb5b5b652421034956c2dd2f2928d398a44478c48b73c1dba317891d7bcd64844efedcbb8674e81f2dffe028577442276eade  cosmic-files-667f8594689b98a51a05e02a57d624f8ad4c6380.tar.gz
+"

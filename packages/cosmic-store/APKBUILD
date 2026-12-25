@@ -1,0 +1,54 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-store
+pkgver=1.12.0_git20261223
+pkgrel=0
+_repo=pop-os/cosmic-store
+_branch=master
+_commit=352f86a7f36149a990e1221c3d91e1260c54f2a1
+pkgdesc="App store for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-store"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+"
+makedepends="
+	appstream-dev
+	cargo-auditable
+	flatpak-dev
+	glib-dev
+	just
+	libxkbcommon-dev
+	openssl-dev
+	wayland-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+e6ac1903cd6b6e4963b161749d3145d31328d072fe1e004a13d9ce9a287cf63cd33c5a68163572d8dbec28b78bfbe9f5d26803b6fe15ffe823f61a771f3796aa  cosmic-store-352f86a7f36149a990e1221c3d91e1260c54f2a1.tar.gz
+"

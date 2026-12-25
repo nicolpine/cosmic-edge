@@ -1,0 +1,48 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-app-library
+pkgver=1.12.0_git20261222
+pkgrel=0
+_repo=pop-os/cosmic-applibrary
+_branch=master
+_commit=0acfd67648537692d325078573900d6367d84ffe
+pkgdesc="Application launcher for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-applibrary"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	just
+	libxkbcommon-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+9922d8fe3c71772229b22be3a291d2521323bea220a0d5527f94651409a8c0b0c076bdf0297aea25b408752a8cf785544bb9234db88f243baebbdc5cefc0df09  cosmic-app-library-0acfd67648537692d325078573900d6367d84ffe.tar.gz
+"

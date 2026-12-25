@@ -1,0 +1,49 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-osk
+pkgver=1.12.0_git20261222
+pkgrel=0
+_repo=pop-os/cosmic-osk
+_branch=master
+_commit=2b7526c5d760f21b4633dc2ebc76d754e1bce4b8
+pkgdesc="On-screen keyboard for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-osk"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	just
+	eudev-dev
+	libxkbcommon-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+e67233b4b00943360568ba1efcc14068b3e7396cd66cfc4766f64f48eb5fafdc5503f182b009386a710113c6367abc6d2042870ee2b9bff01b80224423ecdfaa  cosmic-osk-2b7526c5d760f21b4633dc2ebc76d754e1bce4b8.tar.gz
+"

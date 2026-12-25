@@ -1,0 +1,42 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-randr
+pkgver=1.12.0_git20261225
+pkgrel=0
+_repo=pop-os/cosmic-randr
+_branch=master
+_commit=51d8089a5d3c32470a54621ede580e499cd1e93e
+pkgdesc="Display configuration library for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-randr"
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="all !ppc64le !riscv64 !s390x"
+license="MPL-2.0"
+depends="wayland"
+makedepends="
+	cargo-auditable
+	just
+"
+options="net !check"  # fetch dependencies, no tests
+source="$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+e5ac1de86e3297e002e144aff7bb012d0b71433e35e2c3cf99732bd95a49fbafb8256834b1b3b3daf220f4cc2e4f1e9914c9f35bc7cf2a8b838831c2abd1ac1c  cosmic-randr-51d8089a5d3c32470a54621ede580e499cd1e93e.tar.gz
+"

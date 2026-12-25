@@ -1,0 +1,54 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-workspaces
+pkgver=1.12.0_git20261215
+pkgrel=0
+_repo=pop-os/cosmic-workspaces-epoch
+_branch=master
+_commit=2d649141055844da53d8f76fe82b5bdf44b4517f
+pkgdesc="Workspace component for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-workspaces"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-or-later"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	eudev-dev
+	desktop-file-utils
+	just
+	libinput-dev
+	libxkbcommon-dev
+	mesa-dev
+	wayland-dev
+	wayland-protocols
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="
+d8975db0b978b3899531d98561c408c56238f86f9280870378082f193953c193348f3ee88378b36383b184c4fbe72ad2e1cbbffa60c850fcfc7af299df20723c  cosmic-workspaces-2d649141055844da53d8f76fe82b5bdf44b4517f.tar.gz
+"

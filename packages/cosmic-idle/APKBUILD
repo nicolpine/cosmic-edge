@@ -1,0 +1,46 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-idle
+pkgver=1.12.0_git20261124
+pkgrel=0
+_repo=pop-os/cosmic-idle
+_branch=master
+_commit=63a1605b0d7027e88e82402623ee0373106bf806
+pkgdesc="Idle daemon for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-idle"
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="all !ppc64le !riscv64 !s390x"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	just
+	libxkbcommon-dev
+	wayland-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+02c29db4450462afa088bfa57ce912400afabe8fd2ed272efc4cdbf3fcc19ac273b0e89503604ad38cf0a668790a3b903a2470e5ae809ce814769a43fca7ad23  cosmic-idle-63a1605b0d7027e88e82402623ee0373106bf806.tar.gz
+"

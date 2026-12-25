@@ -1,0 +1,55 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-settings-daemon
+pkgver=1.12.0_git20261224
+pkgrel=0
+_repo=pop-os/cosmic-settings-daemon
+_branch=master
+_commit=3d59df249e60b35e1d238f91ca6a698ac3f00e71
+pkgdesc="Settings daemon for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-settings-daemon"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	alsa-utils
+	geoclue
+	playerctl
+"
+makedepends="
+	cargo-auditable
+	clang22-libclang
+	just
+	libinput-dev
+	libxkbcommon-dev
+	openssl-dev
+	pipewire-dev
+	pulseaudio-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+	"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+2151288f41c0d40cdf4fec7e097fd70b38ba415c5e973aadcc133e4ab12353a4d96b531915f7f1ba902381018a849556691623a39febe11735c31d7137334a19  cosmic-settings-daemon-3d59df249e60b35e1d238f91ca6a698ac3f00e71.tar.gz
+"

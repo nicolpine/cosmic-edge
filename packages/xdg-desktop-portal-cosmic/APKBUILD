@@ -1,0 +1,58 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=xdg-desktop-portal-cosmic
+pkgver=1.12.0_git20261222
+pkgrel=0
+_repo=pop-os/xdg-desktop-portal-cosmic
+_branch=master
+_commit=d48ec8b54c8006dcdb49500843862bd9758557da
+pkgdesc="xdg-desktop-portal implementation for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/xdg-desktop-portal-cosmic"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+	xdg-desktop-portal
+"
+makedepends="
+	cargo-auditable
+	clang-libclang
+	findutils
+	just
+	glib-dev
+	gstreamer-dev
+	libxkbcommon-dev
+	mesa-dev
+	pipewire-dev
+	wayland-dev
+	xdg-desktop-portal-dev
+"
+options="net !check"  # fetch dependencies, no tests
+subpackages="$pkgname-systemd"
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+c6e828780961b95ce67dde42f455fb18d0cf585cd062946e1c92f7ba3ee7dc4d562a2ba96294a848c1a79350b241ef595e1b25ac58c6d60bdb265efcbcb03497  xdg-desktop-portal-cosmic-d48ec8b54c8006dcdb49500843862bd9758557da.tar.gz
+"

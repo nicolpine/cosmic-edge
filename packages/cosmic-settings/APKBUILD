@@ -1,0 +1,60 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-settings
+pkgver=1.12.0_git20261223
+pkgrel=0
+_repo=pop-os/cosmic-settings
+_branch=master
+_commit=455d8b67e0069d61c48334923652e7b87f4aa2dc
+pkgdesc="Settings application for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-settings"
+# armv7, armhf: std::bad_alloc <- deadly signal
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	clang-libclang
+	cosmic-icons
+	cosmic-randr
+	dav1d-dev
+	findutils
+	fontconfig-dev
+	iso-codes-dev
+	just
+	libinput-dev
+	libxkbcommon-dev
+	pulseaudio-dev
+	pipewire-dev
+	wayland-dev
+"
+options="net"  # fetch dependencies
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+cd59ad9b177b316fbdf5de41b18272ae413f23fa89ae884e4f9a76ffc67aaeced947471a9624379cc09bc23f29e2d1b686b458bc11e6724dc4316414369e96a6  cosmic-settings-455d8b67e0069d61c48334923652e7b87f4aa2dc.tar.gz
+"

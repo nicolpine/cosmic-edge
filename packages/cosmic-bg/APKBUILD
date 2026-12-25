@@ -1,0 +1,47 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-bg
+pkgver=1.12.0_git20261223
+pkgrel=0
+_repo=pop-os/cosmic-bg
+_branch=master
+_commit=33a36235b7ac7974cc28c64c38ab85b17df6aba7
+pkgdesc="COSMIC session service which applies backgrounds to displays"
+url="https://github.com/pop-os/cosmic-bg"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="MPL-2.0"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	dav1d-dev
+	just
+	libxkbcommon-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+edfdc3c3424ba8df897d3b22f2f8d22be570cfc1d4599c7b82f05afd6b395f28df85c2fe964a3c69a9937a9a4eecc8d7ea3c51ae19876091cbb0db2b27daae9e  cosmic-bg-33a36235b7ac7974cc28c64c38ab85b17df6aba7.tar.gz
+"

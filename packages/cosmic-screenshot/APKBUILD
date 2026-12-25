@@ -1,0 +1,45 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-screenshot
+pkgver=1.12.0_git20261222
+pkgrel=0
+_repo=pop-os/cosmic-screenshot
+_branch=master
+_commit=919d0a8aedf9815e9e2304d1c28c2c9cf5b70092
+pkgdesc="Screenshot application for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-screenshot"
+# riscv64: too slow to build
+# armhf armv7, ppc64le, s390x, x86: missing xdg-desktop-portal-cosmic
+arch="all !armhf !armv7 !ppc64le !riscv64 !s390x !x86"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+	xdg-desktop-portal-cosmic
+"
+makedepends="
+	cargo-auditable
+	just
+"
+options="net !check"  # fetch dependencies, no tests
+source="$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+7baca36757123d01a58d734315be6a2c30d209d8f1f388b335ab414456c5b15129917d31121f78a3f6214b57c5ee723ad03a0792f1e952c1b9fa7a08805a5a29  cosmic-screenshot-919d0a8aedf9815e9e2304d1c28c2c9cf5b70092.tar.gz
+"

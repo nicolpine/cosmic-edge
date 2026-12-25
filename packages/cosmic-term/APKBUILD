@@ -1,0 +1,53 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-term
+pkgver=1.12.0_git20261222
+pkgrel=0
+_repo=pop-os/cosmic-term
+_branch=master
+_commit=d40b703ae4772c4f3a1a1773574259bd9b1551ca
+pkgdesc="Terminal emulator for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-term"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	just
+	libxkbcommon-dev
+	wayland-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	export VERGEN_GIT_COMMIT_DATE="$(date -d @"$SOURCE_DATE_EPOCH" '+%Y-%m-%d')"
+	export VERGEN_GIT_SHA="$_commit"
+
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+ec06df6c98c9adce74294a017345603d3a80928c1f25554a33fe3d9ee6de99f828ac4b307239b05dfd10eb3a77faa832a8f4ee66ebe09dd940f3b0eb655302c9  cosmic-term-d40b703ae4772c4f3a1a1773574259bd9b1551ca.tar.gz
+"

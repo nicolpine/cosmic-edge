@@ -1,0 +1,54 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-edit
+pkgver=1.12.0_git20261222
+pkgrel=0
+_repo=pop-os/cosmic-edit
+_branch=master
+_commit=c551f20f5092ff72b0129b1089b8c3606816ca7b
+pkgdesc="Text editor for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-edit"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-icons
+"
+makedepends="
+	cargo-auditable
+	glib-dev
+	just
+	libxkbcommon-dev
+	oniguruma-dev
+	wayland-dev
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	export VERGEN_GIT_COMMIT_DATE="$(date -d @"$SOURCE_DATE_EPOCH" '+%Y-%m-%d')"
+	export VERGEN_GIT_SHA="$_commit"
+
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+5dc997629cd0740d0d99de9d3eaff06252428e04613159012bf4279de041b6a759f5bac17e1b901b5927fe35a35e67c716d768a473b5e30543fc7af355be4d01  cosmic-edit-c551f20f5092ff72b0129b1089b8c3606816ca7b.tar.gz
+"

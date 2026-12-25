@@ -1,0 +1,69 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-session
+pkgver=1.12.0_git20261223
+pkgrel=0
+_repo=pop-os/cosmic-session
+_branch=master
+_commit=c59ef03e00cde886a8c692d535d61f97298fd771
+pkgdesc="Session manager for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-session"
+# s390x: depends on cosmic-greeter and greetd
+# armv7,armhf: depends on cosmic-applets and cosmic-settings with std::bad_alloc <- deadly signal
+# riscv64: too slow to build
+# x86: DO NOT RE-ENABLE! missing many cosmic components
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-or-later"
+depends="
+	cosmic-app-library
+	cosmic-applets
+	cosmic-bg
+	cosmic-comp
+	cosmic-files
+	cosmic-greeter
+	cosmic-icons
+	cosmic-idle
+	cosmic-launcher
+	cosmic-notifications
+	cosmic-osd
+	cosmic-panel
+	cosmic-randr
+	cosmic-screenshot
+	cosmic-settings
+	cosmic-settings-daemon
+	cosmic-workspaces
+	dbus
+	xwayland
+"
+makedepends="
+	cargo-auditable
+	dbus-dev
+	glib-dev
+	just
+	wayland-protocols
+"
+options="net !check"  # fetch dependencies, no tests
+subpackages="$pkgname-systemd"
+source="$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+06c8b3c55e5f27b253e991160e345291293d02358c1b8eede6a5603bcdf131da91c10b8267562ce6d5b97dd9ef5d846b033671363b691bbe52924533bffa7dc0  cosmic-session-c59ef03e00cde886a8c692d535d61f97298fd771.tar.gz
+"

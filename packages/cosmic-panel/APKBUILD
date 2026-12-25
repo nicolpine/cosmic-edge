@@ -1,0 +1,50 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-panel
+pkgver=1.12.0_git20261217
+pkgrel=0
+_repo=pop-os/cosmic-panel
+_branch=master
+_commit=52b13c3c7d4c255ff662450a7f8edaadb50dcfc3
+pkgdesc="Panel component for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-panel"
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="all !ppc64le !riscv64 !s390x"
+license="GPL-3.0-or-later"
+makedepends="
+	appstream-glib
+	cargo-auditable
+	desktop-file-utils
+	findutils
+	intltool
+	just
+	libxkbcommon-dev
+	wayland-dev
+	wayland-protocols
+"
+options="net !check"  # fetch dependencies, no tests
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+3827d663dddb5a149327da168724c262854a49afe46789cf6c6a5fb03e9f6538cf21a627d71eb6b90b1b14bebc7cc86bdbaa350adbb26d63e62386528875e5a4  cosmic-panel-52b13c3c7d4c255ff662450a7f8edaadb50dcfc3.tar.gz
+"

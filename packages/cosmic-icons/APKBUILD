@@ -1,0 +1,25 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-icons
+pkgver=1.12.0_git20260930
+pkgrel=0
+_repo=pop-os/cosmic-icons
+_branch=master
+_commit=f1a282a0822aed1f0083dd2ab2e6c65bd5b401eb
+pkgdesc="Icons for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-icons"
+arch="noarch"
+license="GPL-3.0-or-later AND CC-BY-SA-4.0"
+makedepends="
+	just
+"
+options="!check"  # no tests
+source="$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+package() {
+	just rootdir="$pkgdir" install
+}
+
+sha512sums="
+7dd5780e998028367bed84ca0cdef7285301d86c18f3f838267c0eaf698daf9088e1c61b45baa37accbaecfb298d3f8d5db8be785935bbb92b0c022cb5278e82  cosmic-icons-f1a282a0822aed1f0083dd2ab2e6c65bd5b401eb.tar.gz
+"

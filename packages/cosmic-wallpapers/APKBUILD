@@ -1,0 +1,23 @@
+# Contributor: WrenIX <dev.alpine@wrenix.eu>
+pkgname=cosmic-wallpapers
+pkgver=1.12.0_git20261209
+pkgrel=0
+_repo=pop-os/cosmic-wallpapers
+_branch=master
+_commit=b68c1ef728573d83c6dec2f5666e24e313a00156
+pkgdesc="Wallpapers for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-wallpapers"
+# riscv64: too slow to build
+arch="noarch !riscv64"
+license="GPL-3.0-or-later AND CC-BY-SA-4.0"
+options="!check"  # no tests
+source="$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="
+d6226d080f9db3a50994e195a82ff61543f349599c95fb24ff7a55b104c1cc0d1c55ed3b94ff26f0541f658a126bfd5e1bb4d84a6053bd5a032823d304e2e7ef  cosmic-wallpapers-b68c1ef728573d83c6dec2f5666e24e313a00156.tar.gz
+"

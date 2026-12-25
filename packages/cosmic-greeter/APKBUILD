@@ -1,0 +1,91 @@
+# Contributor: Clayton Craft <clayton@craftyguy.net>
+pkgname=cosmic-greeter
+pkgver=1.12.0_git20261225
+pkgrel=0
+_repo=pop-os/cosmic-greeter
+_branch=master
+_commit=55719f95d277c1b2b00aee866dd4aa7ef2fb193e
+pkgdesc="Greeter for the COSMIC Desktop Environment"
+url="https://github.com/pop-os/cosmic-greeter"
+# armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
+# s390x: greetd
+# riscv64: too slow to build
+# ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
+arch="aarch64 loongarch64 x86_64"
+license="GPL-3.0-only"
+depends="
+	cosmic-comp
+	greetd
+"
+makedepends="
+	cargo-auditable
+	clang-libclang
+	dav1d-dev
+	eudev-dev
+	just
+	libinput-dev
+	libxkbcommon-dev
+	linux-pam-dev
+	llvm-dev
+	libseat-dev
+	wayland-dev
+"
+install="$pkgname-openrc.pre-install"
+options="net !check"  # fetch dependencies, no tests
+subpackages="$pkgname-openrc $pkgname-systemd"
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/$_repo/archive/$_commit.tar.gz
+	cosmic-greeter-daemon.initd
+	cosmic-greeter.initd
+	cosmic-greeter.pam
+	"
+builddir="$srcdir/${_repo#*/}-$_commit"
+
+prepare() {
+	default_prepare
+
+	sed -i -e 's/^#\[Install\]/[Install]/' \
+		-e 's/^#Alias=display-manager.service/Alias=display-manager.service/' \
+		debian/cosmic-greeter.service
+
+	cargo fetch --target="$CHOST"
+}
+
+build() {
+	export VERGEN_GIT_COMMIT_DATE="$(date -d @"$SOURCE_DATE_EPOCH" '+%Y-%m-%d')"
+	export VERGEN_GIT_SHA="$_commit"
+
+	cargo auditable build --release --frozen --all
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	just rootdir="$pkgdir" install
+	# TODO: install to /usr/share (?)
+	install -Dm644 cosmic-greeter.toml \
+		-t "$pkgdir"/etc/greetd/
+	install -Dm644 "$srcdir"/cosmic-greeter.pam \
+		"$pkgdir"/usr/lib/pam.d/cosmic-greeter
+
+	# OpenRC Services
+	install -Dm755 "$srcdir"/cosmic-greeter-daemon.initd \
+		"$pkgdir"/etc/init.d/cosmic-greeter-daemon
+	install -Dm755 "$srcdir"/cosmic-greeter.initd \
+		"$pkgdir"/etc/init.d/cosmic-greeter
+
+	# systemd Services
+	install -Dm644 debian/cosmic-greeter-daemon.service \
+		-t "$pkgdir"/usr/lib/systemd/system/
+	install -Dm644 debian/cosmic-greeter.service \
+		-t "$pkgdir"/usr/lib/systemd/system/
+}
+
+sha512sums="
+a499f4a35271011a0a04801b7a5b038c739c4d9880acf18994b2bbc00d9597155078edb5c8fa9c7ba2b04d724719e9263c630e80e0a5af2737873dbf7b937616  cosmic-greeter-55719f95d277c1b2b00aee866dd4aa7ef2fb193e.tar.gz
+9c128313598221511c0bd852f086edb4453f66d88eb041460a62343a361e35d78f15414e6f68c42269dd9aca2ff9a16b498b0503702446138f1a530b80d2479f  cosmic-greeter-daemon.initd
+ab6739f91d84033dd96db570d683b5f7c5058832cfaf0a4cdd52648914a7157eedd41dcef670e2512cfa9b60ef35f5925afa78b7b8caf2327c47430c26b96ed3  cosmic-greeter.initd
+b2b776ac6fae5f057a401ed4072329914ce702b0fcba2d549528c4d7c9ad32773267e8c56745d26528386c66b855116c6ff289138ef866e7fdbce626a97631a9  cosmic-greeter.pam
+"
