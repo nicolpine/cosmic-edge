@@ -46,7 +46,7 @@ check() {
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	just rootdir="$pkgdir" install
 }
 
 sha512sums="
