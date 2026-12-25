@@ -2,11 +2,11 @@
 pkgname=cosmic-app-library
 pkgver=1.12.0_git20261222
 pkgrel=0
-_repo=pop-os/cosmic-applibrary
+_repo=pop-os/cosmic-app-library
 _branch=master
 _commit=0acfd67648537692d325078573900d6367d84ffe
 pkgdesc="Application launcher for the COSMIC Desktop Environment"
-url="https://github.com/pop-os/cosmic-applibrary"
+url="https://github.com/pop-os/cosmic-app-library"
 # armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
 # riscv64: too slow to build
 # ppc64le, s390x: DO NOT RE-ENABLE: rustix fails often on this arch
