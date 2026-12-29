@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-settings
-pkgver=1.12.0_git20261223
+pkgver=1.12.0_git20261229
 pkgrel=0
 _repo=pop-os/cosmic-settings
 _branch=master
-_commit=455d8b67e0069d61c48334923652e7b87f4aa2dc
+_commit=76a9a934c4c912ec3f081d6f46c0ec324c3177be
 pkgdesc="Settings application for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-settings"
 # armv7, armhf: std::bad_alloc <- deadly signal
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-cd59ad9b177b316fbdf5de41b18272ae413f23fa89ae884e4f9a76ffc67aaeced947471a9624379cc09bc23f29e2d1b686b458bc11e6724dc4316414369e96a6  cosmic-settings-455d8b67e0069d61c48334923652e7b87f4aa2dc.tar.gz
+2584f2fa93791e7553f65f5900f2b7c43f21176e5aa669bc5fc36c1cce17d31566eb0dfd5cac00a6bedaceebbcec6e2f6d021f069d2350a0d630de16d5ddde89  cosmic-settings-76a9a934c4c912ec3f081d6f46c0ec324c3177be.tar.gz
 "

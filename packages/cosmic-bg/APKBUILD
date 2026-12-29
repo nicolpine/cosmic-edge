@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-bg
-pkgver=1.12.0_git20261223
+pkgver=1.12.0_git20261229
 pkgrel=0
 _repo=pop-os/cosmic-bg
 _branch=master
-_commit=33a36235b7ac7974cc28c64c38ab85b17df6aba7
+_commit=655bed0fe6f24a4f1344c68c5c45e796767cf38e
 pkgdesc="COSMIC session service which applies backgrounds to displays"
 url="https://github.com/pop-os/cosmic-bg"
 # armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-edfdc3c3424ba8df897d3b22f2f8d22be570cfc1d4599c7b82f05afd6b395f28df85c2fe964a3c69a9937a9a4eecc8d7ea3c51ae19876091cbb0db2b27daae9e  cosmic-bg-33a36235b7ac7974cc28c64c38ab85b17df6aba7.tar.gz
+9ab842c32337da79dc566ad721eb893123e3bd8af8fc7091260fcdc6cb7bdce0674861e12dc805640910eab8f4e121424a92d961c4978faccd5b4c2f536d8571  cosmic-bg-655bed0fe6f24a4f1344c68c5c45e796767cf38e.tar.gz
 "

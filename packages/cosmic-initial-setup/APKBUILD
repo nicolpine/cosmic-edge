@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-initial-setup
-pkgver=1.12.0_git20261222
+pkgver=1.12.0_git20261229
 pkgrel=0
 _repo=pop-os/cosmic-initial-setup
 _branch=master
-_commit=b9af6e5e480b9ac3882e011d8969b9f83c103ce7
+_commit=f3d8279cf829f5541f54e54e7f8323861e81217f
 pkgdesc="Initial setup for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-initial-setup"
 # armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-308b49323229e75ad2edd40c80b4d355aae9185abedb64abd78f46024b23ac9988ae6217953d22fbc7f12e0347344d78fa5a3a8e19f93380ae6b81d71e3eaf78  cosmic-initial-setup-b9af6e5e480b9ac3882e011d8969b9f83c103ce7.tar.gz
+ae55690870fa811c2d50c2ad49f0cb96201c59649e242c17d92294f556f0810f8ba49d1d7d1fe54b61785cea0a4e82ee320231c3a4836bf849a977a1926dea08  cosmic-initial-setup-f3d8279cf829f5541f54e54e7f8323861e81217f.tar.gz
 "

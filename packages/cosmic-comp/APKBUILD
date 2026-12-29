@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-comp
-pkgver=1.12.0_git20261223
+pkgver=1.12.0_git20261229
 pkgrel=0
 _repo=pop-os/cosmic-comp
 _branch=master
-_commit=2b5c481f8bd4ad8d6b9cce6a8c2e6837204a544d
+_commit=b90ed7e4979715d4f82050e5de825928d226757b
 pkgdesc="Compositor for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-comp"
 # armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-c973674c5e9fd406abf9db929668311a3ecca40ce65241cb5d3c253cee27536f8757a32ea1034aba83d0320418884c2ed223a239a39c08817d2fe3def55072f7  cosmic-comp-2b5c481f8bd4ad8d6b9cce6a8c2e6837204a544d.tar.gz
+605b8a64f28b56e684458839f62e764d9b29103fc0fd4d0e0bccbd4a4fca74715b2adad497ea0b1aa74c891a55778460a65f6b8640a07e5efdab47ef42a5ac00  cosmic-comp-b90ed7e4979715d4f82050e5de825928d226757b.tar.gz
 "

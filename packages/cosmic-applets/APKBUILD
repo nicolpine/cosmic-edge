@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-applets
-pkgver=1.12.0_git20261222
+pkgver=1.12.0_git20261229
 pkgrel=0
 _repo=pop-os/cosmic-applets
 _branch=master
-_commit=a01d2a8d077ddfa193536ca9f5ea2cbd909ad22d
+_commit=45f4b5af631f2d494e0f6bb2d461008f1542b31d
 pkgdesc="Applets for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-applets"
 # armv7, armhf: std::bad_alloc <- deadly signal
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-80662c9c175d6734d4d789fdc0760f2c06ee2496c38260c3daec6e62bd38dcf1128e89c97979dc757199cd2a9454e16082e48af4c75ae8321ee8626b199f156e  cosmic-applets-a01d2a8d077ddfa193536ca9f5ea2cbd909ad22d.tar.gz
+452eeb1dcc82e02b33b991b041560156c67c5f4b92fcc143296784b0d44b7215c413a2801b8f2228d352915e197c848944f90723f80db3baff08a1387d111dbd  cosmic-applets-45f4b5af631f2d494e0f6bb2d461008f1542b31d.tar.gz
 "
