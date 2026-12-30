@@ -23,3 +23,4 @@ session    required        pam_unix.so
 -session   optional        pam_dumb_runtime_dir.so
 -session   optional        pam_gnome_keyring.so auto_start
 -session   optional        pam_oo7.so auto_start
+-session   optional        pam_openrc.so
