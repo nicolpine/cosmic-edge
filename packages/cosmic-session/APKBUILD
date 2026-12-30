@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-session
-pkgver=1.12.0_git20261223
+pkgver=1.12.0_git20261230
 pkgrel=0
 _repo=pop-os/cosmic-session
 _branch=master
-_commit=c59ef03e00cde886a8c692d535d61f97298fd771
+_commit=e018bf44addbcd7c38626b863029d716db1a3855
 pkgdesc="Session manager for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-session"
 # s390x: depends on cosmic-greeter and greetd
@@ -65,5 +65,5 @@ package() {
 }
 
 sha512sums="
-06c8b3c55e5f27b253e991160e345291293d02358c1b8eede6a5603bcdf131da91c10b8267562ce6d5b97dd9ef5d846b033671363b691bbe52924533bffa7dc0  cosmic-session-c59ef03e00cde886a8c692d535d61f97298fd771.tar.gz
+117228a2e240f6e8d9ce270f1edfb9fdb7d296a16483fb51e35e9542898cb2bb5110d03de28a3e90de24201ee82c4dea579f2412212e59a0c0d565e8b7c0538e  cosmic-session-e018bf44addbcd7c38626b863029d716db1a3855.tar.gz
 "

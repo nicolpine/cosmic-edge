@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-store
-pkgver=1.12.0_git20261223
+pkgver=1.12.0_git20261230
 pkgrel=0
 _repo=pop-os/cosmic-store
 _branch=master
-_commit=352f86a7f36149a990e1221c3d91e1260c54f2a1
+_commit=561655364f0488645e7c93b5119f4bdff0a1cc9d
 pkgdesc="App store for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-store"
 # armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-e6ac1903cd6b6e4963b161749d3145d31328d072fe1e004a13d9ce9a287cf63cd33c5a68163572d8dbec28b78bfbe9f5d26803b6fe15ffe823f61a771f3796aa  cosmic-store-352f86a7f36149a990e1221c3d91e1260c54f2a1.tar.gz
+10ccdebb1abd0b8b77e6f7811e066131b94b7ecce5a969131c671be677008b78ef8333d487da4890de5de617a9526d7c6b407643e6e0b482859ef6fa71837240  cosmic-store-561655364f0488645e7c93b5119f4bdff0a1cc9d.tar.gz
 "
