@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=pop-launcher
-pkgver=1.12.0_git20261106
+pkgver=1.12.0_git20261231
 pkgrel=0
 _repo=pop-os/launcher
 _branch=master
-_commit=4111617b7345134abe67332a7baa5ef12538f412
+_commit=f3cb6b6282efba6c8979b735bdf189fb271dccca
 pkgdesc="Modular IPC-based desktop launcher service"
 url="https://github.com/pop-os/launcher"
 # riscv64: too slow to build
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-73a73f1839975a39dc6ed31042268e579fd939060a0901cb7f014e35297449dcd9cf4fd89c1b80ac08895098ddfadb43e32df83ca1c2f80a29640dbbba8131a8  pop-launcher-4111617b7345134abe67332a7baa5ef12538f412.tar.gz
+2f5c21ed3322c53fd231671b9eb33860d4d6846486d6486df47b2b2c5b9efc13d2f8964d80b37f744abdda9466cd537002cb9ff80811b9f4f8d64b295379886f  pop-launcher-f3cb6b6282efba6c8979b735bdf189fb271dccca.tar.gz
 "
