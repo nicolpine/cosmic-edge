@@ -1,10 +1,10 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 pkgname=cosmic-settings-daemon
-pkgver=1.12.0_git20261230
+pkgver=1.12.0_git20270101
 pkgrel=0
 _repo=pop-os/cosmic-settings-daemon
 _branch=master
-_commit=cd6b2c017f7d2c874e47214dfe079a3ecbe4f4ff
+_commit=0bef3e164db0f201199ea84846a3009617a1a145
 pkgdesc="Settings daemon for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-settings-daemon"
 # armv7, armhf, x86: DO NOT RE-ENABLE! 32-bit is problematic, often requires carrying patches to fix
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-702da0b32e1b5889d81512cfc571823c61c3fb4db8d78a2ee69b7287e5a6b39e82314e2cb94f20bc7ebaf2717bd1cf03bde87e3c4e71d3b50e55bf1a50d40769  cosmic-settings-daemon-cd6b2c017f7d2c874e47214dfe079a3ecbe4f4ff.tar.gz
+9fd17cdb7866d7cafb217f2616ee7660e23bc8da0509ba46b11feca30b6649d1f1343dba4b58c78f142ab6dc11774866f26b774d72605d7a5a096de54398125c  cosmic-settings-daemon-0bef3e164db0f201199ea84846a3009617a1a145.tar.gz
 "
